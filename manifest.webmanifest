@@ -1,11 +1,13 @@
 {
-  "name": "team-maker",
-  "short_name": "team-maker",
+  "name": "Team Maker",
+  "short_name": "Team Maker",
   "lang": "en",
+  "dir": "ltr",
+  "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f3ec",
+  "background_color": "#f4f2eb",
   "theme_color": "#f5f3ec",
   "icons": [
     {

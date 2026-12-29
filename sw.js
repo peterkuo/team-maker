@@ -2,7 +2,14 @@
 const prefix = 'webapp:' + self.registration.scope + ':';
 const installed = prefix + 'manual';
 const files = [
-  './', './index.html', './style.css', './app.js', './manifest.webmanifest',
+  './', './index.html', './style.css', './team-core.js', './app.js',
+  './manifest.webmanifest',
+  './manifest-zh-TW.webmanifest', './manifest-zh-CN.webmanifest', './manifest-ja.webmanifest',
+  './manifest-ko.webmanifest', './manifest-es.webmanifest', './manifest-pt.webmanifest',
+  './manifest-fr.webmanifest', './manifest-de.webmanifest', './manifest-it.webmanifest',
+  './manifest-ru.webmanifest', './manifest-tr.webmanifest', './manifest-ar.webmanifest',
+  './manifest-hi.webmanifest', './manifest-bn.webmanifest', './manifest-id.webmanifest',
+  './manifest-vi.webmanifest', './manifest-th.webmanifest',
   './version.js', './locales.js', './site.js', './download.js', './versions.js', './offline.html', './LICENSE',
   './icons/app-180.png', './icons/app-192.png', './icons/app-512.png'
 ];

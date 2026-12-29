@@ -20,7 +20,7 @@ const types = {
   '.data': 'application/octet-stream'
 };
 
-export const PREVIEW_ALLOW = /^(index\.html|offline\.html|LICENSE|manifest\.webmanifest|sitemap\.xml|[^/\\]+\.(?:js|css|json|wasm|data)|history\/(?:index\.json|v\d{3,}\.html)|(?:icons|vendor|assets)\/(?!.*\.\.)[^/\\]+\.(?:png|webp|jpg|jpeg|svg|js|wasm|data|json))$/;
+export const PREVIEW_ALLOW = /^(index\.html|offline\.html|LICENSE|manifest(?:-[\w-]+)?\.webmanifest|sitemap\.xml|[^/\\]+\.(?:js|css|json|wasm|data)|history\/(?:index\.json|v\d{3,}\.html)|(?:icons|vendor|assets)\/(?!.*\.\.)[^/\\]+\.(?:png|webp|jpg|jpeg|svg|js|wasm|data|json))$/;
 
 export function isAllowedPreviewFile(file) {
   return !file.includes('..') && PREVIEW_ALLOW.test(file);

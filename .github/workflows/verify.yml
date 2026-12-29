@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 24
       - name: Static & offline verification
-        run: node --test tools/verify.mjs
+        run: node --test tools/verify.mjs tools/team.test.mjs
       - name: State-machine & invariant verification (when present)
         run: |
           if [ -f tools/state-test.mjs ]; then

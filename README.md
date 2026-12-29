@@ -1,45 +1,30 @@
-# team-maker
+# Team Maker
 
-A starter counter for iPhone, iPad, Android phones and tablets, and desktop browsers. Press + or − to count. Clear resets the value. The count is kept in memory.
+Live site (pending initial GitHub Pages publication): `https://peterkuo.github.io/team-maker/` · [Browse all apps](https://peterkuo.github.io/webApps/)
 
-## Page views
+An offline-first random team and group generator for classrooms, sports pick-up games, and workshops.
 
-On the official site, [GoatCounter](https://www.goatcounter.com/help/privacy) counts online page visits under the fixed path `/team-maker/`. The request uses a fixed title and a random cache buster. It excludes URL parameters, fragments, user input and actions. Local previews, offline launches and downloaded files skip counting.
+## Features
 
-## Updates and offline use
-
-Browser tabs check for a new release each time you open or reload the page. An installed app keeps a separate copy. Use **? → Check for updates and install** in the installed app to upgrade it. If you have work in progress, reopen the app after finishing. Both modes can use their last complete copy offline. Clearing site data can remove cached versions.
-
-To keep a version, download its offline HTML before updating. The saved file stays on that version even when connected to the internet. Keep the old file and download a new copy after updating the website.
-
-With the page focused, use Ctrl+S, ⌘S or **? → Download offline HTML**. Open the saved file in a browser with JavaScript enabled. Download it again for updates.
-
-For iPhone and iPad, use Safari’s Share menu and Add to Home Screen. For Android phones and tablets, open Chrome’s menu and choose Install or Add to Home screen. Launch once online to cache the app.
-
-Automatic uses the browser’s primary language or English if unsupported. Choose from 18 languages. Only the language preference is saved locally.
-
-## Version history
-
-Open Help (?) and expand **Version history** while online. The three most recent older releases appear first. Choose **Open** to try a fixed version in a separate tab or **Download** to keep its standalone HTML. Each release has separate preferences. Your current tab and installed version stay in place.
-
-On an authorized release, `node tools/publish.mjs` archives the previous published build and keeps the preview number. Verify the previous deployment first. To backfill a reviewed release, run `node tools/history.mjs <full-commit-id>` with its confirmed Git ID on the history of `origin/main`. Check the resulting `history/index.json`, matching HTML, license and isolated storage. Exclude unsafe versions in `tools/blocked-versions.json` and remove their files and index entries.
+- **Balanced split by team count or group size**: Guarantees group sizes differ by at most `1` (preventing stranded 1-person remainder groups) and randomizes which groups receive extra slots.
+- **Seeded captain distribution (`*` / `★`)**: Prefix or suffix `*` on strong players or team leads (for example `*Alex`) to distribute them evenly across groups via Web Crypto Fisher–Yates shuffling.
+- **Keep-apart conflict solver**: Specify incompatible pairs in Advanced options; automatically finds a conflict-free assignment while preserving seed balance, or reports the minimum-conflict layout when mathematically over-constrained.
+- **Zero roster persistence & clean export**: Participant names live strictly in tab memory (never stored in `localStorage` or shared URLs). Copy formatted plain-text rosters or export UTF-8 BOM CSV with spreadsheet formula protection.
+- **18 languages & standalone offline HTML**: Full localization including RTL Arabic, installable PWA manifests, and portable `offline.html` (`Ctrl+S` / `⌘S`).
 
 ## Development
 
-Use Node.js 22.15+ or 24+ and Git. Run from the project root.
-
 ```sh
+node tools/icons.mjs
+node tools/manifests.mjs
 node tools/prepare-preview.mjs
-node --test tools/verify.mjs
+node --test tools/verify.mjs tools/team.test.mjs
+node tools/state-test.mjs
 node tools/preview.mjs
 ```
 
-Check that origin/main reflects the last push. The first preview uses v001. Changes after a release use its next number. Starting the preview server also prepares the version and offline build. Repeat the preparation command after edits to regenerate the download without advancing the number. An unchanged published checkout keeps its original version.
-
-Open [the preview](http://127.0.0.1:4173/). A different port can be passed as the last argument. After release authorization, use `node tools/publish.mjs` on clean main with the confirmed origin. Fill all 18 localized display names in `tools/directory-names.json` before publishing. Both Chinese entries need Chinese text. The initial test skips an entirely blank map. The publisher always checks the names before archiving or pushing and verifies the preview number against the remote. The publisher uses the sibling webapp-kit and webApps checkouts and authenticated GitHub CLI to verify the public deployment and update the shared directory. Retry the same command after fixing a failed sync. Check the live UI separately.
-
-## Author and license
+## Author & License
 
 I write under the pen name TaiOne, which sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.
 
-[MIT License](LICENSE) · [Handoff](docs/HANDOFF.md)
+[MIT License](LICENSE) · [Product Story](docs/PRODUCT-STORY.md) · [Handoff](docs/HANDOFF.md)

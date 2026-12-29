@@ -5,18 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="team-maker — a simple offline counter for phones, tablets and desktops.">
+  <meta name="apple-mobile-web-app-title" content="Team Maker">
+  <meta name="description" content="Team Maker — offline unbiased random group generator with balanced team sizes, seeded captain distribution, and conflict avoidance.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="team-maker">
-  <meta property="og:description" content="team-maker — a simple offline counter for phones, tablets and desktops.">
-  <title>team-maker</title>
+  <meta property="og:title" content="Team Maker">
+  <meta property="og:description" content="Offline unbiased random group generator with balanced team sizes, seeded captain distribution, and conflict avoidance.">
+  <title>Team Maker</title>
+  <script>
+    (() => {
+      const supported = ['en','zh-TW','zh-CN','ja','ko','es','pt','fr','de','it','ru','tr','ar','hi','bn','id','vi','th'];
+      function match(tag) {
+        if (!tag) return '';
+        const parts = String(tag).toLowerCase().replace(/_/g, '-').split('-');
+        const base = parts[0];
+        if (base === 'zh') {
+          if (parts.includes('hant')) return 'zh-TW';
+          if (parts.includes('hans')) return 'zh-CN';
+          return parts.some(p => p === 'tw' || p === 'hk' || p === 'mo') ? 'zh-TW' : 'zh-CN';
+        }
+        return supported.includes(base) ? base : '';
+      }
+      let code = '';
+      try { code = match(new URLSearchParams(location.search).get('lang')); } catch {}
+      if (!code) { try { code = match(localStorage.getItem('team-maker.language')); } catch {} }
+      if (!code) {
+        try {
+          const primary = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          code = match(primary);
+        } catch {}
+      }
+      code = code || 'en';
+      document.documentElement.lang = code;
+      document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    })();
+  </script>
   <!-- web:head -->
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link id="manifestLink" rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./team-core.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,21 +54,130 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">team-maker</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <strong id="appTitle" data-text="appName">Team Maker</strong>
+        <span class="byline" dir="ltr"><small id="version"></small> · by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="share" type="button" class="icon-text-btn" data-role="share" aria-label="Share">
+          <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" focusable="false">
+            <path d="M13 4.5a2.2 2.2 0 1 0 0 .01M5.5 10a2.2 2.2 0 1 0 0 .01M13 15.5a2.2 2.2 0 1 0 0 .01M7.4 8.9l3.8-2.2M7.4 11.1l3.8 2.2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+          </svg>
+          <span data-text="share">Share</span>
+        </button>
+        <button id="help" type="button" class="help-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <noscript>
+      <p class="noscript-banner">JavaScript is required to shuffle and split teams locally in your browser.</p>
+    </noscript>
+
+    <div class="workspace">
+      <section class="panel result-panel" aria-labelledby="summaryMeta">
+        <div class="result-bar">
+          <span id="summaryMeta" class="summary-meta">—</span>
+          <span class="crypto-badge" dir="ltr">Web Crypto</span>
+        </div>
+
+        <p id="conflictNotice" class="conflict-notice" role="status" hidden></p>
+
+        <div id="teamsBoard" class="teams-board" role="region" aria-live="polite"></div>
+
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <label for="manualCopyArea" data-text="manualCopyHint">Select and copy manually:</label>
+          <textarea id="manualCopyArea" rows="3" readonly></textarea>
+        </div>
+
+        <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+
+        <div class="primary-actions">
+          <button id="splitBtn" type="button" class="primary-btn">
+            <span data-text="splitNow">Split teams</span>
+            <kbd class="key-hint" dir="ltr">Space</kbd>
+          </button>
+        </div>
+
+        <div class="utility-actions">
+          <button id="copyTeamsBtn" type="button" class="secondary-btn">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+              <rect x="7" y="7" width="9.5" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M4.5 13H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span data-text="copyTeams">Copy groups</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="secondary-btn">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+              <path d="M10 3.5v8.5m0 0l-3.2-3.2M10 12l3.2-3.2M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-text="exportCsv">CSV</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel control-panel" aria-labelledby="rosterLabel">
+        <div class="mode-row">
+          <div id="modeGroup" class="seg-group full-seg" role="radiogroup" data-smoke-exclusive aria-label="Split mode">
+            <button id="modeByTeams" type="button" role="radio" class="seg-btn" aria-checked="true" data-mode="byTeams" data-text="modeByTeams">By team count</button>
+            <button id="modeBySize" type="button" role="radio" class="seg-btn" aria-checked="false" data-mode="bySize" data-text="modeBySize">By group size</button>
+          </div>
+        </div>
+
+        <div class="number-block">
+          <div class="number-head">
+            <label id="numberLabel" for="targetNumInput" data-text="teamCountLabel">Number of teams</label>
+            <div class="quick-nums" role="group" aria-label="Quick numbers">
+              <button id="qNum2" type="button" class="chip-btn" data-num="2" dir="ltr">2</button>
+              <button id="qNum3" type="button" class="chip-btn is-active" data-num="3" dir="ltr">3</button>
+              <button id="qNum4" type="button" class="chip-btn" data-num="4" dir="ltr">4</button>
+              <button id="qNum6" type="button" class="chip-btn" data-num="6" dir="ltr">6</button>
+            </div>
+          </div>
+          <div class="stepper-row" dir="ltr">
+            <button id="numDec" type="button" class="step-btn" aria-label="−1">−</button>
+            <input id="targetNumInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" size="1" value="3">
+            <button id="numInc" type="button" class="step-btn" aria-label="+1">+</button>
+          </div>
+        </div>
+
+        <div class="roster-head">
+          <label id="rosterLabel" for="rosterInput" data-text="rosterLabel">Participants (one per line)</label>
+          <span id="memberCountBadge" class="count-meta" dir="ltr">12</span>
+        </div>
+
+        <div class="field">
+          <textarea id="rosterInput" rows="7" spellcheck="false"></textarea>
+          <small class="field-hint" data-text="seedSyntaxHint">Tip: prefix or suffix * on captains/strong players to spread them evenly across teams.</small>
+        </div>
+
+        <div class="editor-actions">
+          <button id="loadSampleBtn" type="button" class="ghost-btn" data-text="loadSample">Sample</button>
+          <button id="clearRosterBtn" type="button" class="ghost-btn" data-text="clearList">Clear</button>
+          <button id="undoRosterBtn" type="button" class="ghost-btn" data-text="undo" hidden>Undo</button>
+        </div>
+
+        <details id="advancedDetails" class="sub-details">
+          <summary class="details-summary" data-text="advancedTitle">Advanced options</summary>
+          <div class="advanced-body">
+            <div class="toggle-row">
+              <label for="numberedToggle" data-text="showMemberNumbers">Number members inside teams</label>
+              <input id="numberedToggle" type="checkbox" class="switch-input" checked>
+            </div>
+
+            <div class="field">
+              <label for="conflictInput" data-text="conflictLabel">Keep apart (comma-separated per line)</label>
+              <textarea id="conflictInput" rows="2" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
   </main>
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -46,7 +185,7 @@
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <p class="guide-intro" data-text="guideIntro">Splits rosters into balanced teams locally using Web Crypto Fisher–Yates shuffling, automatic seeded captain distribution, and conflict-pair separation.</p>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
