@@ -78,7 +78,8 @@ const messages = {
     "errTooManyRules": "Supports up to {max} keep-apart lines.",
     "errNumberInvalid": "Enter a valid positive integer.",
     "errNoCrypto": "Web Crypto API is unavailable in this browser.",
-    "sampleRoster": "*Alex\n*Maya\n*Liam\nNoah\nEmma\nOlivia\nEthan\nSophia\nLucas\nChloe\nMason\nAva"
+    "sampleRoster": "*Alex\n*Maya\n*Liam\nNoah\nEmma\nOlivia\nEthan\nSophia\nLucas\nChloe\nMason\nAva",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -157,7 +158,8 @@ const messages = {
     "errTooManyRules": "互斥條件最多支援 {max} 行。",
     "errNumberInvalid": "請輸入有效的正整數。",
     "errNoCrypto": "此瀏覽器環境無法使用 Web Crypto 安全亂數。",
-    "sampleRoster": "*陳志明\n*林雅婷\n*張家豪\n王怡君\n李宗翰\n黃詩涵\n吳承恩\n劉佳穎\n蔡宇軒\n鄭詠晴\n楊子軒\n許雅筑"
+    "sampleRoster": "*陳志明\n*林雅婷\n*張家豪\n王怡君\n李宗翰\n黃詩涵\n吳承恩\n劉佳穎\n蔡宇軒\n鄭詠晴\n楊子軒\n許雅筑",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -236,7 +238,8 @@ const messages = {
     "errTooManyRules": "互斥规则最多支持 {max} 行。",
     "errNumberInvalid": "请输入有效的正整数。",
     "errNoCrypto": "当前浏览器环境不支持 Web Crypto 安全随机数。",
-    "sampleRoster": "*陈明\n*林雪\n*张浩\n王芳\n李强\n赵敏\n刘洋\n周婷\n吴磊\n郑洁\n孙宇\n朱琳"
+    "sampleRoster": "*陈明\n*林雪\n*张浩\n王芳\n李强\n赵敏\n刘洋\n周婷\n吴磊\n郑洁\n孙宇\n朱琳",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "name": "日本語",
@@ -315,7 +318,8 @@ const messages = {
     "errTooManyRules": "同組回避条件は最大 {max} 行までです。",
     "errNumberInvalid": "有効な正の整数を入力してください。",
     "errNoCrypto": "このブラウザでは Web Crypto API を利用できません。",
-    "sampleRoster": "*佐藤 健太\n*鈴木 美咲\n*高橋 翔\n田中 陽菜\n伊藤 大輔\n渡辺 結衣\n山本 蓮\n中村 葵\n小林 湊\n加藤 凛\n吉田 悠真\n山田 さくら"
+    "sampleRoster": "*佐藤 健太\n*鈴木 美咲\n*高橋 翔\n田中 陽菜\n伊藤 大輔\n渡辺 結衣\n山本 蓮\n中村 葵\n小林 湊\n加藤 凛\n吉田 悠真\n山田 さくら",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "name": "한국어",
@@ -394,7 +398,8 @@ const messages = {
     "errTooManyRules": "제외 조건은 최대 {max}줄까지 지원합니다.",
     "errNumberInvalid": "유효한 양의 정수를 입력하세요.",
     "errNoCrypto": "이 브라우저에서 Web Crypto API를 사용할 수 없습니다.",
-    "sampleRoster": "*김민준\n*이서연\n*박도윤\n최지우\n정하준\n강서윤\n조시우\n윤하은\n장예준\n임수아\n한지호\n오지유"
+    "sampleRoster": "*김민준\n*이서연\n*박도윤\n최지우\n정하준\n강서윤\n조시우\n윤하은\n장예준\n임수아\n한지호\n오지유",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "name": "Español",
@@ -473,7 +478,8 @@ const messages = {
     "errTooManyRules": "Admite hasta {max} líneas de separación.",
     "errNumberInvalid": "Introduce un entero positivo válido.",
     "errNoCrypto": "Web Crypto API no disponible.",
-    "sampleRoster": "*Lucía\n*Mateo\n*Sofía\nMartín\nValeria\nHugo\nPaula\nDaniel\nElena\nPablo\nCarmen\nDiego"
+    "sampleRoster": "*Lucía\n*Mateo\n*Sofía\nMartín\nValeria\nHugo\nPaula\nDaniel\nElena\nPablo\nCarmen\nDiego",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "name": "Português",
@@ -552,7 +558,8 @@ const messages = {
     "errTooManyRules": "Suporta até {max} regras de separação.",
     "errNumberInvalid": "Digite um número inteiro positivo válido.",
     "errNoCrypto": "Web Crypto API indisponível.",
-    "sampleRoster": "*Lucas\n*Mariana\n*Gabriel\nBeatriz\nRafael\nJúlia\nPedro\nLarissa\nMatheus\nCamila\nBruno\nHelena"
+    "sampleRoster": "*Lucas\n*Mariana\n*Gabriel\nBeatriz\nRafael\nJúlia\nPedro\nLarissa\nMatheus\nCamila\nBruno\nHelena",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "name": "Français",
@@ -631,7 +638,8 @@ const messages = {
     "errTooManyRules": "Jusqu’à {max} lignes de séparation.",
     "errNumberInvalid": "Saisissez un entier positif valide.",
     "errNoCrypto": "L’API Web Crypto n’est pas disponible.",
-    "sampleRoster": "*Camille\n*Léo\n*Manon\nHugo\nChloé\nGabriel\nInès\nLucas\nLéa\nNathan\n Clara\nLouis"
+    "sampleRoster": "*Camille\n*Léo\n*Manon\nHugo\nChloé\nGabriel\nInès\nLucas\nLéa\nNathan\n Clara\nLouis",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "name": "Deutsch",
@@ -710,7 +718,8 @@ const messages = {
     "errTooManyRules": "Maximal {max} Trennungszeilen unterstützt.",
     "errNumberInvalid": "Gültige positive Ganzzahl eingeben.",
     "errNoCrypto": "Web Crypto API ist nicht verfügbar.",
-    "sampleRoster": "*Lukas\n*Hannah\n*Leon\nMia\nPaul\nEmilia\nJonas\nLina\nFelix\nMarie\n Elias\nLena"
+    "sampleRoster": "*Lukas\n*Hannah\n*Leon\nMia\nPaul\nEmilia\nJonas\nLina\nFelix\nMarie\n Elias\nLena",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "name": "Italiano",
@@ -789,7 +798,8 @@ const messages = {
     "errTooManyRules": "Supporta fino a {max} righe di separazione.",
     "errNumberInvalid": "Inserisci un intero positivo valido.",
     "errNoCrypto": "Web Crypto API non disponibile.",
-    "sampleRoster": "*Marco\n*Giulia\n*Lorenzo\nSofia\nMatteo\nAlice\nAndrea\nChiara\nLeonardo\nMartina\nTommaso\nSara"
+    "sampleRoster": "*Marco\n*Giulia\n*Lorenzo\nSofia\nMatteo\nAlice\nAndrea\nChiara\nLeonardo\nMartina\nTommaso\nSara",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "name": "Русский",
@@ -868,7 +878,8 @@ const messages = {
     "errTooManyRules": "До {max} строк ограничений.",
     "errNumberInvalid": "Введите положительное целое число.",
     "errNoCrypto": "Web Crypto API недоступен.",
-    "sampleRoster": "*Алексей\n*Мария\n*Дмитрий\nАнна\nИван\nЕлена\nМаксим\nОльга\nАртём\nНаталья\nКирилл\nДарья"
+    "sampleRoster": "*Алексей\n*Мария\n*Дмитрий\nАнна\nИван\nЕлена\nМаксим\nОльга\nАртём\nНаталья\nКирилл\nДарья",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "name": "Türkçe",
@@ -947,7 +958,8 @@ const messages = {
     "errTooManyRules": "En fazla {max} ayrım satırı desteklenir.",
     "errNumberInvalid": "Geçerli bir pozitif tam sayı girin.",
     "errNoCrypto": "Web Crypto API kullanılamıyor.",
-    "sampleRoster": "*Emre\n*Zeynep\n*Kerem\nElif\nMert\nDefne\nCan\nSelin\nBurak\nEce\nArda\nDeniz"
+    "sampleRoster": "*Emre\n*Zeynep\n*Kerem\nElif\nMert\nDefne\nCan\nSelin\nBurak\nEce\nArda\nDeniz",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -1026,7 +1038,8 @@ const messages = {
     "errTooManyRules": "يدعم حتى {max} سطر استبعاد.",
     "errNumberInvalid": "أدخل عددًا صحيحًا موجبًا صالحًا.",
     "errNoCrypto": "واجهة Web Crypto غير متوفرة.",
-    "sampleRoster": "*أحمد\n*سارة\n*عمر\nليلى\nيوسف\nنور\nكريم\nمريم\nطارق\nرانيا\nزياد\nهدى"
+    "sampleRoster": "*أحمد\n*سارة\n*عمر\nليلى\nيوسف\nنور\nكريم\nمريم\nطارق\nرانيا\nزياد\nهدى",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -1105,7 +1118,8 @@ const messages = {
     "errTooManyRules": "अधिकतम {max} नियम समर्थित हैं।",
     "errNumberInvalid": "मान्य धनात्मक पूर्णांक दर्ज करें।",
     "errNoCrypto": "Web Crypto API उपलब्ध नहीं है।",
-    "sampleRoster": "*आरव\n*अनन्या\n*विहान\nदिया\nआदित्य\nकाव्या\nरोहन\nप्रिया\nअर्जुन\nनेहा\nकबीर\nमीरा"
+    "sampleRoster": "*आरव\n*अनन्या\n*विहान\nदिया\nआदित्य\nकाव्या\nरोहन\nप्रिया\nअर्जुन\nनेहा\nकबीर\nमीरा",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -1184,7 +1198,8 @@ const messages = {
     "errTooManyRules": "সর্বোচ্চ {max}টি নিয়ম সমর্থিত।",
     "errNumberInvalid": "সঠিক ধনাত্মক পূর্ণসংখ্যা লিখুন।",
     "errNoCrypto": "Web Crypto API উপলব্ধ নয়।",
-    "sampleRoster": "*তানভীর\n*নুসরাত\n*রাফি\nসাদিয়া\nফারহান\nমিথিলা\nসাকিব\nতাসনিম\nনাবিল\nরাইসা\nআরিফ\nমালিহা"
+    "sampleRoster": "*তানভীর\n*নুসরাত\n*রাফি\nসাদিয়া\nফারহান\nমিথিলা\nসাকিব\nতাসনিম\nনাবিল\nরাইসা\nআরিফ\nমালিহা",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -1263,7 +1278,8 @@ const messages = {
     "errTooManyRules": "Mendukung hingga {max} baris pemisahan.",
     "errNumberInvalid": "Masukkan bilangan bulat positif yang valid.",
     "errNoCrypto": "Web Crypto API tidak tersedia.",
-    "sampleRoster": "*Budi\n*Sari\n*Rizky\nPutri\nAndi\nNadia\nFajar\nDewi\nDimas\nCitra\nReza\nAyu"
+    "sampleRoster": "*Budi\n*Sari\n*Rizky\nPutri\nAndi\nNadia\nFajar\nDewi\nDimas\nCitra\nReza\nAyu",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -1342,7 +1358,8 @@ const messages = {
     "errTooManyRules": "Hỗ trợ tối đa {max} dòng quy tắc.",
     "errNumberInvalid": "Vui lòng nhập số nguyên dương hợp lệ.",
     "errNoCrypto": "Trình duyệt không hỗ trợ Web Crypto API.",
-    "sampleRoster": "*Minh\n*Lan\n*Hoàng\nHương\nTuấn\nLinh\nĐức\nMai\nNam\nThảo\nHải\nNgọc"
+    "sampleRoster": "*Minh\n*Lan\n*Hoàng\nHương\nTuấn\nLinh\nĐức\nMai\nNam\nThảo\nHải\nNgọc",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "name": "ไทย",
@@ -1421,7 +1438,8 @@ const messages = {
     "errTooManyRules": "รองรับเงื่อนไขการแยกสูงสุด {max} บรรทัด",
     "errNumberInvalid": "โปรดกรอกจำนวนเต็มบวกที่ถูกต้อง",
     "errNoCrypto": "เบราว์เซอร์นี้ไม่รองรับ Web Crypto API",
-    "sampleRoster": "*นนท์\n*มายด์\n*ภูมิ\nแพรว\nต้น\nฟ้า\nกันต์\nพลอย\nเจ\nเนย\nบอส\nออม"
+    "sampleRoster": "*นนท์\n*มายด์\n*ภูมิ\nแพรว\nต้น\nฟ้า\nกันต์\nพลอย\nเจ\nเนย\nบอส\nออม",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
